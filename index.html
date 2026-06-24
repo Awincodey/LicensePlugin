@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Plugin License Admin</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="page-bg"></div>
+
+  <div class="wrap">
+
+    <!-- =========================
+         TOP HEADER
+    ========================== -->
+    <header class="topbar">
+
+      <div class="brand-block">
+        <div class="brand-badge">EMBM</div>
+
+        <div>
+          <h1>License Admin</h1>
+          <p>Manage plugin licenses, account book binding, usage, and blocking status.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnOpenLicenseModal" class="btn btn-primary">
+          Add License
+        </button>
+
+        <button id="btnRefresh" class="btn btn-outline">
+          Refresh Records
+        </button>
+      </div>
+
+    </header>
+
+    <!-- =========================
+         RECORDS SECTION
+    ========================== -->
+    <section class="panel panel-list records-panel">
+
+      <div class="panel-head records-head">
+        <div>
+          <span class="section-kicker">License Records</span>
+          <h3>License List</h3>
+        </div>
+      </div>
+
+      <div id="listMessage"></div>
+
+      <!-- FILTERS -->
+      <div class="filters-card">
+        <div class="filters">
+
+          <div class="filter-item filter-search">
+            <label for="searchInput">Search</label>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search license key, company, plugin, account book"
+            />
+          </div>
+
+          <div class="filter-item">
+            <label for="filterType">Type</label>
+            <select id="filterType">
+              <option value="all">All Types</option>
+              <option value="trial">trial</option>
+              <option value="full">full</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus">
+              <option value="all">All Status</option>
+              <option value="active">active</option>
+              <option value="inactive">inactive</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterBook">Account Book</label>
+            <input type="text" id="filterBook" placeholder="AED_BIOLIM" />
+          </div>
+
+          <div class="filter-item filter-button">
+            <label>&nbsp;</label>
+            <button id="btnClearFilters" class="btn btn-outline full-btn">
+              Clear
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-shell">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>License Key</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Blocked</th>
+                <th>Used</th>
+                <th>Expiry</th>
+                <th>Company</th>
+                <th>Account Book</th>
+                <th>Machine</th>
+                <th>Plugin</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="licenseTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- =========================
+       LICENSE FORM MODAL
+  ========================== -->
+  <div id="licenseModal" class="modal-overlay hidden">
+
+    <div class="modal-card">
+
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">License Form</span>
+          <h3 id="formTitle">Create License</h3>
+        </div>
+
+        <button id="btnCloseLicenseModal" class="modal-close" type="button">
+          ×
+        </button>
+      </div>
+
+      <div id="formMessage"></div>
+
+      <div class="form-layout">
+
+        <div class="form-group wide">
+          <label for="licenseKey">License Key</label>
+          <input type="text" id="licenseKey" placeholder="EMBM-TRIAL-12345" />
+        </div>
+
+        <div class="form-group">
+          <label for="licenseType">License Type</label>
+          <select id="licenseType">
+            <option value="trial">trial</option>
+            <option value="full">full</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="active">active</option>
+            <option value="inactive">inactive</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="expiryDate">Expiry Date</label>
+          <input type="datetime-local" id="expiryDate" />
+        </div>
+
+        <div class="form-group">
+          <label for="pluginName">Plugin Name</label>
+          <input type="text" id="pluginName" value="MyAutoCountPlugin" />
+        </div>
+
+        <div class="form-group">
+          <label for="companyName">Company Name</label>
+          <input type="text" id="companyName" placeholder="Test Company" />
+        </div>
+
+        <div class="form-group">
+          <label for="accountBookCode">Account Book Code</label>
+          <input
+            type="text"
+            id="accountBookCode"
+            placeholder="Optional - auto bind on first activation"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="isBlocked">Blocked</label>
+          <select id="isBlocked">
+            <option value="false">false</option>
+            <option value="true">true</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="isUsedReadonly">Used</label>
+          <input type="text" id="isUsedReadonly" value="false" readonly />
+        </div>
+
+        <div class="form-group notes-field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="3" placeholder="Optional notes"></textarea>
+        </div>
+
+      </div>
+
+      <div class="button-row modal-button-row">
+        <button id="btnGenerate" class="btn btn-info">
+          Generate Key
+        </button>
+
+        <button id="btnSave" class="btn btn-primary">
+          Save License
+        </button>
+
+        <button id="btnReset" class="btn btn-light">
+          Reset Form
+        </button>
+
+        <button id="btnDelete" class="btn btn-danger hidden">
+          Delete License
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
